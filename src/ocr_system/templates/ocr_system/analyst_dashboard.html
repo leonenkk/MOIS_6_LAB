@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Панель Аналитика</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h3>{{ report.total_images }}</h3>
+                <p>Всего файлов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h3>{{ report.processed_images }}</h3>
+                <p>Обработано</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h3>{{ report.average_confidence }}</h3>
+                <p>Средняя точность</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">Сформированный отчет (AnalyticsSubsystem)</div>
+    <div class="card-body">
+        <pre>{{ report.content }}</pre>
+    </div>
+</div>
+{% endblock %}

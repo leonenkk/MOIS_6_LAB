@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Задачи Оператора</h2>
+    <a href="{% url 'upload_image' %}" class="btn btn-success">+ Загрузить изображение</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Файл</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for img in images %}
+                <tr>
+                    <td>{{ img.id }}</td>
+                    <td>{{ img.filename }}</td>
+                    <td>
+                        {% if img.status == 'completed' %}
+                            <span class="badge bg-success">Готово</span>
+                        {% elif img.status == 'processing' %}
+                            <span class="badge bg-warning text-dark">Обработка</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ img.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if img.status == 'completed' %}
+                            <a href="{% url 'result_detail' img.result.id %}" class="btn btn-sm btn-outline-primary">Результат</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center text-muted">Список пуст</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
